@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Роскомблокор — Реестр иностранных сайтов и приложений</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background-color: #f2f4f7; color: #111827; line-height: 1.5; }
+    header { background-color: #ffffff; border-bottom: 3px solid #0039a6; padding: 28px 16px 24px; text-align: center; }
+    .logo-wrapper { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; max-width: 100%; }
+    .custom-emblem { display: block; width: 128px; height: 128px; animation: none !important; transition: none !important; }
+    .site-title { margin-top: 12px; font-size: 34px; font-weight: 800; letter-spacing: 0.5px; color: #0b1f44; }
+    .site-subtitle { margin-top: 4px; font-size: 14px; color: #4b5563; }
+    .stats-bar { margin-top: 12px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .stat-pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .stat-blocked { background: #fee2e2; color: #991b1b; }
+    .stat-working { background: #dcfce7; color: #166534; }
+    .container { max-width: 1200px; margin: 24px auto; padding: 0 16px 36px; }
+    .controls-bar { background: #ffffff; padding: 14px; border-radius: 10px; border: 1px solid #d1d5db; margin-bottom: 24px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .controls-bar input { flex: 1; min-width: 240px; padding: 10px 14px; font-size: 15px; border: 1px solid #9ca3af; border-radius: 8px; outline: none; }
+    .controls-bar input:focus { border-color: #0039a6; }
+    .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filter-btn { padding: 9px 14px; font-size: 13px; font-weight: 600; border: 1px solid #d1d5db; background: #f9fafb; color: #374151; border-radius: 8px; cursor: pointer; }
+    .filter-btn.active { background: #0039a6; color: #ffffff; border-color: #0039a6; }
+    .download-list-btn { padding: 10px 16px; font-size: 13.5px; font-weight: 700; border: 1px solid #15803d; background: #16a34a; color: #ffffff; border-radius: 8px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .download-list-btn:hover { background: #15803d; }
+    .download-status { display: none; width: 100%; margin-top: 6px; padding: 10px 12px; border-radius: 8px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 13px; }
+    .download-status a { color: #0039a6; font-weight: 700; text-decoration: underline; }
+    .section-card { background: #ffffff; border-radius: 12px; border: 1px solid #d1d5db; padding: 20px; margin-bottom: 28px; }
+    .section-header-blocked { font-size: 21px; font-weight: 800; color: #b91c1c; border-left: 5px solid #dc2626; padding-left: 12px; margin-bottom: 18px; }
+    .section-header-working { font-size: 21px; font-weight: 800; color: #15803d; border-left: 5px solid #16a34a; padding-left: 12px; margin-bottom: 18px; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .service-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; background: #f9fafb; }
+    .service-logo { width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #ffffff; border: 1px solid #d1d5db; overflow: hidden; margin-top: 2px; font-weight: 800; font-size: 13px; color: #ffffff; }
+    .service-logo img { width: 24px; height: 24px; object-fit: contain; display: block; }
+    .service-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .service-name { font-weight: 700; font-size: 15px; color: #111827; }
+    .service-tag { font-size: 12px; color: #4b5563; margin-top: 2px; }
+    .service-date { display: inline-block; margin-top: 6px; font-size: 11.5px; font-weight: 600; color: #991b1b; background: #fee2e2; padding: 2px 7px; border-radius: 4px; width: fit-content; }
+    .service-date-working { display: inline-block; margin-top: 6px; font-size: 11.5px; font-weight: 600; color: #166534; background: #dcfce7; padding: 2px 7px; border-radius: 4px; width: fit-content; }
+    .service-link { display: inline-block; margin-top: 6px; font-size: 12.5px; font-weight: 600; color: #0039a6; text-decoration: none; word-break: break-all; }
+    .service-link:hover { text-decoration: underline; }
+    .note { font-size: 12px; color: #6b7280; margin-top: 14px; }
+    .empty-msg { display: none; color: #6b7280; font-size: 14px; padding: 8px 0; }
+    footer.disclaimer-footer { background-color: #ffffff; border-top: 1px solid #d1d5db; padding: 20px 16px; text-align: center; color: #4b5563; font-size: 12.5px; }
+    .disclaimer-inner { max-width: 900px; margin: 0 auto; }
+    .disclaimer-title { font-weight: 700; color: #1f2937; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-wrapper">
+      <svg class="custom-emblem" width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Эмблема каталога Роскомблокор">
+  <defs>
+    <linearGradient id="shieldGrad" x1="20" y1="12" x2="108" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B2A6B"/>
+      <stop offset="55%" stop-color="#0039A6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="goldRim" x1="24" y1="10" x2="104" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="50%" stop-color="#EAB308"/>
+      <stop offset="100%" stop-color="#CA8A04"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 8L108 24V60C108 89.5 89.2 110.8 64 120C38.8 110.8 20 89.5 20 60V24L64 8Z" fill="url(#shieldGrad)" stroke="url(#goldRim)" stroke-width="4.5"/>
+  <path d="M64 15L101 28.5V59.5C101 84.8 85 103.3 64 111.5C43 103.3 27 84.8 27 59.5V28.5L64 15Z" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="64" cy="58" r="24" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity="0.9"/>
+  <ellipse cx="64" cy="58" rx="11" ry="24" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.75"/>
+  <line x1="40" y1="58" x2="88" y2="58" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.75"/>
+  <path d="M44 46C50 49 57 50.5 64 50.5C71 50.5 78 49 84 46" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.65"/>
+  <path d="M44 70C50 67 57 65.5 64 65.5C71 65.5 78 67 84 70" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.65"/>
+  <circle cx="84" cy="78" r="15" fill="#DC2626" stroke="#FFFFFF" stroke-width="3"/>
+  <line x1="76" y1="78" x2="92" y2="78" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="46" y="92" width="36" height="3.5" rx="1.5" fill="#FFFFFF"/>
+  <rect x="49" y="96" width="30" height="3.5" rx="1.5" fill="#3B82F6"/>
+  <rect x="53" y="100" width="22" height="3.5" rx="1.5" fill="#EF4444"/>
+</svg>
+      <h1 class="site-title">Роскомблокор</h1>
+      <p class="site-subtitle">Справочный реестр иностранных сайтов и приложений на территории РФ</p>
+      <div class="stats-bar">
+        <span class="stat-pill stat-blocked">Заблокировано / недоступно: 45</span>
+        <span class="stat-pill stat-working">Не заблокировано: 65</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls-bar">
+      <input type="text" id="searchInput" placeholder="Поиск по названию, категории, дате или ссылке..." />
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">Все списки</button>
+        <button class="filter-btn" data-filter="blocked">Заблокированные</button>
+        <button class="filter-btn" data-filter="working">Не заблокированные</button>
+      </div>
+      <button type="button" class="download-list-btn" id="downloadReportBtn">
+        Скачать работающие и не работающие сервисы в файле (.txt)
+      </button>
+      <div class="download-status" id="downloadStatus"></div>
+    </div>
+
+    <section class="section-card" id="blockedSection">
+      <h2 class="section-header-blocked">Заблокированые сервисы на територии Российской федерации (РФ)</h2>
+      <div class="services-grid" id="blockedList">
+<div class="service-item" data-name="youtube видеохостинг (замедление и удаление из нсди) июль 2024 / февраль 2026 https://www.youtube.com">
+  <div class="service-logo" data-color="#FF0000" data-abbr="YO">
+    <img src="https://www.google.com/s2/favicons?domain=youtube.com&sz=64" alt="YouTube" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">YouTube</div>
+    <div class="service-tag">Видеохостинг (замедление и удаление из НСДИ)</div>
+    <div class="service-date">Дата ограничения: июль 2024 / февраль 2026</div>
+    <a class="service-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">www.youtube.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="whatsapp мессенджер (meta*) 28 ноября 2025 / 11 февраля 2026 https://www.whatsapp.com">
+  <div class="service-logo" data-color="#25D366" data-abbr="WH">
+    <img src="https://www.google.com/s2/favicons?domain=whatsapp.com&sz=64" alt="WhatsApp" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">WhatsApp</div>
+    <div class="service-tag">Мессенджер (Meta*)</div>
+    <div class="service-date">Дата ограничения: 28 ноября 2025 / 11 февраля 2026</div>
+    <a class="service-link" href="https://www.whatsapp.com" target="_blank" rel="noopener noreferrer">www.whatsapp.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="discord мессенджер и голосовые чаты 8 октября 2024 https://discord.com">
+  <div class="service-logo" data-color="#5865F2" data-abbr="DI">
+    <img src="https://www.google.com/s2/favicons?domain=discord.com&sz=64" alt="Discord" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Discord</div>
+    <div class="service-tag">Мессенджер и голосовые чаты</div>
+    <div class="service-date">Дата ограничения: 8 октября 2024</div>
+    <a class="service-link" href="https://discord.com" target="_blank" rel="noopener noreferrer">discord.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="instagram социальная сеть (meta*) 14 марта 2022 https://www.instagram.com">
+  <div class="service-logo" data-color="#E4405F" data-abbr="IN">
+    <img src="https://www.google.com/s2/favicons?domain=instagram.com&sz=64" alt="Instagram" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Instagram</div>
+    <div class="service-tag">Социальная сеть (Meta*)</div>
+    <div class="service-date">Дата ограничения: 14 марта 2022</div>
+    <a class="service-link" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">www.instagram.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="facebook социальная сеть (meta*) 4 марта 2022 https://www.facebook.com">
+  <div class="service-logo" data-color="#0866FF" data-abbr="FA">
+    <img src="https://www.google.com/s2/favicons?domain=facebook.com&sz=64" alt="Facebook" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Facebook</div>
+    <div class="service-tag">Социальная сеть (Meta*)</div>
+    <div class="service-date">Дата ограничения: 4 марта 2022</div>
+    <a class="service-link" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">www.facebook.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="x (twitter) сеть микроблогов 4 марта 2022 https://x.com">
+  <div class="service-logo" data-color="#111827" data-abbr="X ">
+    <img src="https://www.google.com/s2/favicons?domain=x.com&sz=64" alt="X (Twitter)" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">X (Twitter)</div>
+    <div class="service-tag">Сеть микроблогов</div>
+    <div class="service-date">Дата ограничения: 4 марта 2022</div>
+    <a class="service-link" href="https://x.com" target="_blank" rel="noopener noreferrer">x.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="viber мессенджер 13 декабря 2024 https://www.viber.com">
+  <div class="service-logo" data-color="#7360F2" data-abbr="VI">
+    <img src="https://www.google.com/s2/favicons?domain=viber.com&sz=64" alt="Viber" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Viber</div>
+    <div class="service-tag">Мессенджер</div>
+    <div class="service-date">Дата ограничения: 13 декабря 2024</div>
+    <a class="service-link" href="https://www.viber.com" target="_blank" rel="noopener noreferrer">www.viber.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="signal защищённый мессенджер 9 августа 2024 https://signal.org">
+  <div class="service-logo" data-color="#3A76F0" data-abbr="SI">
+    <img src="https://www.google.com/s2/favicons?domain=signal.org&sz=64" alt="Signal" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Signal</div>
+    <div class="service-tag">Защищённый мессенджер</div>
+    <div class="service-date">Дата ограничения: 9 августа 2024</div>
+    <a class="service-link" href="https://signal.org" target="_blank" rel="noopener noreferrer">signal.org</a>
+  </div>
+</div>
+<div class="service-item" data-name="snapchat мессенджер и фотосервис 4 декабря 2025 https://www.snapchat.com">
+  <div class="service-logo" data-color="#D97706" data-abbr="SN">
+    <img src="https://www.google.com/s2/favicons?domain=snapchat.com&sz=64" alt="Snapchat" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Snapchat</div>
+    <div class="service-tag">Мессенджер и фотосервис</div>
+    <div class="service-date">Дата ограничения: 4 декабря 2025</div>
+    <a class="service-link" href="https://www.snapchat.com" target="_blank" rel="noopener noreferrer">www.snapchat.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="facetime видеозвонки apple 4 декабря 2025 https://apps.apple.com/app/facetime/id1110145091">
+  <div class="service-logo" data-color="#16A34A" data-abbr="FA">
+    <img src="https://www.google.com/s2/favicons?domain=apple.com&sz=64" alt="FaceTime" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">FaceTime</div>
+    <div class="service-tag">Видеозвонки Apple</div>
+    <div class="service-date">Дата ограничения: 4 декабря 2025</div>
+    <a class="service-link" href="https://apps.apple.com/app/facetime/id1110145091" target="_blank" rel="noopener noreferrer">apps.apple.com/app/facetime/id1110145091</a>
+  </div>
+</div>
+<div class="service-item" data-name="deepl нейросетевой переводчик (ограничен доступ для рф самой компанией) 18 июня 2025 https://www.deepl.com">
+  <div class="service-logo" data-color="#0F2B46" data-abbr="DE">
+    <img src="https://www.google.com/s2/favicons?domain=deepl.com&sz=64" alt="DeepL" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">DeepL</div>
+    <div class="service-tag">Нейросетевой переводчик (ограничен доступ для РФ самой компанией)</div>
+    <div class="service-date">Дата ограничения: 18 июня 2025</div>
+    <a class="service-link" href="https://www.deepl.com" target="_blank" rel="noopener noreferrer">www.deepl.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="linkedin деловая социальная сеть 17 ноября 2016 https://www.linkedin.com">
+  <div class="service-logo" data-color="#0A66C2" data-abbr="LI">
+    <img src="https://www.google.com/s2/favicons?domain=linkedin.com&sz=64" alt="LinkedIn" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">LinkedIn</div>
+    <div class="service-tag">Деловая социальная сеть</div>
+    <div class="service-date">Дата ограничения: 17 ноября 2016</div>
+    <a class="service-link" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">www.linkedin.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="soundcloud музыкальная платформа 1 октября 2022 https://soundcloud.com">
+  <div class="service-logo" data-color="#FF5500" data-abbr="SO">
+    <img src="https://www.google.com/s2/favicons?domain=soundcloud.com&sz=64" alt="SoundCloud" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">SoundCloud</div>
+    <div class="service-tag">Музыкальная платформа</div>
+    <div class="service-date">Дата ограничения: 1 октября 2022</div>
+    <a class="service-link" href="https://soundcloud.com" target="_blank" rel="noopener noreferrer">soundcloud.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="patreon платформа подписок 6 августа 2022 https://www.patreon.com">
+  <div class="service-logo" data-color="#111827" data-abbr="PA">
+    <img src="https://www.google.com/s2/favicons?domain=patreon.com&sz=64" alt="Patreon" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Patreon</div>
+    <div class="service-tag">Платформа подписок</div>
+    <div class="service-date">Дата ограничения: 6 августа 2022</div>
+    <a class="service-link" href="https://www.patreon.com" target="_blank" rel="noopener noreferrer">www.patreon.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="medium блог-платформа 1 июня 2023 https://medium.com">
+  <div class="service-logo" data-color="#111827" data-abbr="ME">
+    <img src="https://www.google.com/s2/favicons?domain=medium.com&sz=64" alt="Medium" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Medium</div>
+    <div class="service-tag">Блог-платформа</div>
+    <div class="service-date">Дата ограничения: 1 июня 2023</div>
+    <a class="service-link" href="https://medium.com" target="_blank" rel="noopener noreferrer">medium.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="chess.com онлайн-шахматы 24 апреля 2022 https://www.chess.com">
+  <div class="service-logo" data-color="#769656" data-abbr="CH">
+    <img src="https://www.google.com/s2/favicons?domain=chess.com&sz=64" alt="Chess.com" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Chess.com</div>
+    <div class="service-tag">Онлайн-шахматы</div>
+    <div class="service-date">Дата ограничения: 24 апреля 2022</div>
+    <a class="service-link" href="https://www.chess.com" target="_blank" rel="noopener noreferrer">www.chess.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="speedtest (ookla) тест скорости интернета 30 июля 2025 https://www.speedtest.net">
+  <div class="service-logo" data-color="#141526" data-abbr="SP">
+    <img src="https://www.google.com/s2/favicons?domain=speedtest.net&sz=64" alt="Speedtest (Ookla)" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Speedtest (Ookla)</div>
+    <div class="service-tag">Тест скорости интернета</div>
+    <div class="service-date">Дата ограничения: 30 июля 2025</div>
+    <a class="service-link" href="https://www.speedtest.net" target="_blank" rel="noopener noreferrer">www.speedtest.net</a>
+  </div>
+</div>
+<div class="service-item" data-name="proton mail почтовый сервис 29 января 2020 https://proton.me/mail">
+  <div class="service-logo" data-color="#6D4AFF" data-abbr="PR">
+    <img src="https://www.google.com/s2/favicons?domain=proton.me&sz=64" alt="Proton Mail" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Proton Mail</div>
+    <div class="service-tag">Почтовый сервис</div>
+    <div class="service-date">Дата ограничения: 29 января 2020</div>
+    <a class="service-link" href="https://proton.me/mail" target="_blank" rel="noopener noreferrer">proton.me/mail</a>
+  </div>
+</div>
+<div class="service-item" data-name="tor browser анонимный браузер 7 декабря 2021 https://www.torproject.org">
+  <div class="service-logo" data-color="#7D4698" data-abbr="TO">
+    <img src="https://www.google.com/s2/favicons?domain=torproject.org&sz=64" alt="Tor Browser" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Tor Browser</div>
+    <div class="service-tag">Анонимный браузер</div>
+    <div class="service-date">Дата ограничения: 7 декабря 2021</div>
+    <a class="service-link" href="https://www.torproject.org" target="_blank" rel="noopener noreferrer">www.torproject.org</a>
+  </div>
+</div>
+<div class="service-item" data-name="vimeo видеохостинг 24 февраля 2023 https://vimeo.com">
+  <div class="service-logo" data-color="#1AB7EA" data-abbr="VI">
+    <img src="https://www.google.com/s2/favicons?domain=vimeo.com&sz=64" alt="Vimeo" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Vimeo</div>
+    <div class="service-tag">Видеохостинг</div>
+    <div class="service-date">Дата ограничения: 24 февраля 2023</div>
+    <a class="service-link" href="https://vimeo.com" target="_blank" rel="noopener noreferrer">vimeo.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="quora сервис вопросов и ответов 2023 https://www.quora.com">
+  <div class="service-logo" data-color="#B92B27" data-abbr="QU">
+    <img src="https://www.google.com/s2/favicons?domain=quora.com&sz=64" alt="Quora" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Quora</div>
+    <div class="service-tag">Сервис вопросов и ответов</div>
+    <div class="service-date">Дата ограничения: 2023</div>
+    <a class="service-link" href="https://www.quora.com" target="_blank" rel="noopener noreferrer">www.quora.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="deviantart сообщество художников 2023 https://www.deviantart.com">
+  <div class="service-logo" data-color="#05CC47" data-abbr="DE">
+    <img src="https://www.google.com/s2/favicons?domain=deviantart.com&sz=64" alt="DeviantArt" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">DeviantArt</div>
+    <div class="service-tag">Сообщество художников</div>
+    <div class="service-date">Дата ограничения: 2023</div>
+    <a class="service-link" href="https://www.deviantart.com" target="_blank" rel="noopener noreferrer">www.deviantart.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="wattpad платформа для чтения и историй 2023 https://www.wattpad.com">
+  <div class="service-logo" data-color="#FF500A" data-abbr="WA">
+    <img src="https://www.google.com/s2/favicons?domain=wattpad.com&sz=64" alt="Wattpad" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Wattpad</div>
+    <div class="service-tag">Платформа для чтения и историй</div>
+    <div class="service-date">Дата ограничения: 2023</div>
+    <a class="service-link" href="https://www.wattpad.com" target="_blank" rel="noopener noreferrer">www.wattpad.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="ficbook (фикбук) сайт с фанфиками 12 июля 2024 https://ficbook.net">
+  <div class="service-logo" data-color="#5C2D16" data-abbr="FI">
+    <img src="https://www.google.com/s2/favicons?domain=ficbook.net&sz=64" alt="Ficbook (Фикбук)" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Ficbook (Фикбук)</div>
+    <div class="service-tag">Сайт с фанфиками</div>
+    <div class="service-date">Дата ограничения: 12 июля 2024</div>
+    <a class="service-link" href="https://ficbook.net" target="_blank" rel="noopener noreferrer">ficbook.net</a>
+  </div>
+</div>
+<div class="service-item" data-name="envato elements библиотека графики и шаблонов 16 июля 2024 https://elements.envato.com">
+  <div class="service-logo" data-color="#82B541" data-abbr="EN">
+    <img src="https://www.google.com/s2/favicons?domain=envato.com&sz=64" alt="Envato Elements" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Envato Elements</div>
+    <div class="service-tag">Библиотека графики и шаблонов</div>
+    <div class="service-date">Дата ограничения: 16 июля 2024</div>
+    <a class="service-link" href="https://elements.envato.com" target="_blank" rel="noopener noreferrer">elements.envato.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="metacritic агрегатор оценок игр и кино 19 октября 2022 https://www.metacritic.com">
+  <div class="service-logo" data-color="#111827" data-abbr="ME">
+    <img src="https://www.google.com/s2/favicons?domain=metacritic.com&sz=64" alt="Metacritic" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Metacritic</div>
+    <div class="service-tag">Агрегатор оценок игр и кино</div>
+    <div class="service-date">Дата ограничения: 19 октября 2022</div>
+    <a class="service-link" href="https://www.metacritic.com" target="_blank" rel="noopener noreferrer">www.metacritic.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="wordpress.com платформа блогов и сайтов 2024 https://wordpress.com">
+  <div class="service-logo" data-color="#21759B" data-abbr="WO">
+    <img src="https://www.google.com/s2/favicons?domain=wordpress.com&sz=64" alt="WordPress.com" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">WordPress.com</div>
+    <div class="service-tag">Платформа блогов и сайтов</div>
+    <div class="service-date">Дата ограничения: 2024</div>
+    <a class="service-link" href="https://wordpress.com" target="_blank" rel="noopener noreferrer">wordpress.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="threads социальная сеть (meta*) 2023 https://www.threads.net">
+  <div class="service-logo" data-color="#111827" data-abbr="TH">
+    <img src="https://www.google.com/s2/favicons?domain=threads.net&sz=64" alt="Threads" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Threads</div>
+    <div class="service-tag">Социальная сеть (Meta*)</div>
+    <div class="service-date">Дата ограничения: 2023</div>
+    <a class="service-link" href="https://www.threads.net" target="_blank" rel="noopener noreferrer">www.threads.net</a>
+  </div>
+</div>
+<div class="service-item" data-name="element (matrix) децентрализованный мессенджер 2024 https://element.io">
+  <div class="service-logo" data-color="#0DBD8B" data-abbr="EL">
+    <img src="https://www.google.com/s2/favicons?domain=element.io&sz=64" alt="Element (Matrix)" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Element (Matrix)</div>
+    <div class="service-tag">Децентрализованный мессенджер</div>
+    <div class="service-date">Дата ограничения: 2024</div>
+    <a class="service-link" href="https://element.io" target="_blank" rel="noopener noreferrer">element.io</a>
+  </div>
+</div>
+<div class="service-item" data-name="session анонимный мессенджер 2024 https://getsession.org">
+  <div class="service-logo" data-color="#00F782" data-abbr="SE">
+    <img src="https://www.google.com/s2/favicons?domain=getsession.org&sz=64" alt="Session" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Session</div>
+    <div class="service-tag">Анонимный мессенджер</div>
+    <div class="service-date">Дата ограничения: 2024</div>
+    <a class="service-link" href="https://getsession.org" target="_blank" rel="noopener noreferrer">getsession.org</a>
+  </div>
+</div>
+<div class="service-item" data-name="threema защищённый мессенджер 2023 https://threema.ch">
+  <div class="service-logo" data-color="#3FE669" data-abbr="TH">
+    <img src="https://www.google.com/s2/favicons?domain=threema.ch&sz=64" alt="Threema" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Threema</div>
+    <div class="service-tag">Защищённый мессенджер</div>
+    <div class="service-date">Дата ограничения: 2023</div>
+    <a class="service-link" href="https://threema.ch" target="_blank" rel="noopener noreferrer">threema.ch</a>
+  </div>
+</div>
+<div class="service-item" data-name="zello интернет-рация 4 марта 2022 https://zello.com">
+  <div class="service-logo" data-color="#F59E0B" data-abbr="ZE">
+    <img src="https://www.google.com/s2/favicons?domain=zello.com&sz=64" alt="Zello" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Zello</div>
+    <div class="service-tag">Интернет-рация</div>
+    <div class="service-date">Дата ограничения: 4 марта 2022</div>
+    <a class="service-link" href="https://zello.com" target="_blank" rel="noopener noreferrer">zello.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="news.google новостной агрегатор google 23 марта 2022 https://news.google.com">
+  <div class="service-logo" data-color="#4285F4" data-abbr="NE">
+    <img src="https://www.google.com/s2/favicons?domain=news.google.com&sz=64" alt="News.Google" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">News.Google</div>
+    <div class="service-tag">Новостной агрегатор Google</div>
+    <div class="service-date">Дата ограничения: 23 марта 2022</div>
+    <a class="service-link" href="https://news.google.com" target="_blank" rel="noopener noreferrer">news.google.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="bbc news информационный портал 4 марта 2022 https://www.bbc.com">
+  <div class="service-logo" data-color="#B80000" data-abbr="BB">
+    <img src="https://www.google.com/s2/favicons?domain=bbc.com&sz=64" alt="BBC News" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">BBC News</div>
+    <div class="service-tag">Информационный портал</div>
+    <div class="service-date">Дата ограничения: 4 марта 2022</div>
+    <a class="service-link" href="https://www.bbc.com" target="_blank" rel="noopener noreferrer">www.bbc.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="deutsche welle (dw) медиапортал 4 марта 2022 https://www.dw.com">
+  <div class="service-logo" data-color="#002D5A" data-abbr="DE">
+    <img src="https://www.google.com/s2/favicons?domain=dw.com&sz=64" alt="Deutsche Welle (DW)" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Deutsche Welle (DW)</div>
+    <div class="service-tag">Медиапортал</div>
+    <div class="service-date">Дата ограничения: 4 марта 2022</div>
+    <a class="service-link" href="https://www.dw.com" target="_blank" rel="noopener noreferrer">www.dw.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="euronews новостной телеканал и сайт 21 марта 2022 https://www.euronews.com">
+  <div class="service-logo" data-color="#003399" data-abbr="EU">
+    <img src="https://www.google.com/s2/favicons?domain=euronews.com&sz=64" alt="Euronews" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Euronews</div>
+    <div class="service-tag">Новостной телеканал и сайт</div>
+    <div class="service-date">Дата ограничения: 21 марта 2022</div>
+    <a class="service-link" href="https://www.euronews.com" target="_blank" rel="noopener noreferrer">www.euronews.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="jut.su аниме-портал декабрь 2024 https://jut.su">
+  <div class="service-logo" data-color="#16A34A" data-abbr="JU">
+    <img src="https://www.google.com/s2/favicons?domain=jut.su&sz=64" alt="Jut.su" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Jut.su</div>
+    <div class="service-tag">Аниме-портал</div>
+    <div class="service-date">Дата ограничения: декабрь 2024</div>
+    <a class="service-link" href="https://jut.su" target="_blank" rel="noopener noreferrer">jut.su</a>
+  </div>
+</div>
+<div class="service-item" data-name="animego онлайн-просмотр аниме декабрь 2024 https://animego.org">
+  <div class="service-logo" data-color="#EF4444" data-abbr="AN">
+    <img src="https://www.google.com/s2/favicons?domain=animego.org&sz=64" alt="AnimeGO" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">AnimeGO</div>
+    <div class="service-tag">Онлайн-просмотр аниме</div>
+    <div class="service-date">Дата ограничения: декабрь 2024</div>
+    <a class="service-link" href="https://animego.org" target="_blank" rel="noopener noreferrer">animego.org</a>
+  </div>
+</div>
+<div class="service-item" data-name="last.fm музыкальный скробблер и каталог 2023 https://www.last.fm">
+  <div class="service-logo" data-color="#D51007" data-abbr="LA">
+    <img src="https://www.google.com/s2/favicons?domain=last.fm&sz=64" alt="Last.fm" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Last.fm</div>
+    <div class="service-tag">Музыкальный скробблер и каталог</div>
+    <div class="service-date">Дата ограничения: 2023</div>
+    <a class="service-link" href="https://www.last.fm" target="_blank" rel="noopener noreferrer">www.last.fm</a>
+  </div>
+</div>
+<div class="service-item" data-name="tutanota (tuta) защищённая почта 15 февраля 2020 https://tuta.com">
+  <div class="service-logo" data-color="#840010" data-abbr="TU">
+    <img src="https://www.google.com/s2/favicons?domain=tuta.com&sz=64" alt="Tutanota (Tuta)" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Tutanota (Tuta)</div>
+    <div class="service-tag">Защищённая почта</div>
+    <div class="service-date">Дата ограничения: 15 февраля 2020</div>
+    <a class="service-link" href="https://tuta.com" target="_blank" rel="noopener noreferrer">tuta.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="change.org платформа онлайн-петиций 2022 https://www.change.org">
+  <div class="service-logo" data-color="#EC2C22" data-abbr="CH">
+    <img src="https://www.google.com/s2/favicons?domain=change.org&sz=64" alt="Change.org" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Change.org</div>
+    <div class="service-tag">Платформа онлайн-петиций</div>
+    <div class="service-date">Дата ограничения: 2022</div>
+    <a class="service-link" href="https://www.change.org" target="_blank" rel="noopener noreferrer">www.change.org</a>
+  </div>
+</div>
+<div class="service-item" data-name="bestchange мониторинг обменников февраль 2025 https://www.bestchange.ru">
+  <div class="service-logo" data-color="#4D9400" data-abbr="BE">
+    <img src="https://www.google.com/s2/favicons?domain=bestchange.ru&sz=64" alt="BestChange" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">BestChange</div>
+    <div class="service-tag">Мониторинг обменников</div>
+    <div class="service-date">Дата ограничения: февраль 2025</div>
+    <a class="service-link" href="https://www.bestchange.ru" target="_blank" rel="noopener noreferrer">www.bestchange.ru</a>
+  </div>
+</div>
+<div class="service-item" data-name="spotify музыкальный стриминг (ушёл с рынка рф) 11 апреля 2022 https://open.spotify.com">
+  <div class="service-logo" data-color="#1DB954" data-abbr="SP">
+    <img src="https://www.google.com/s2/favicons?domain=spotify.com&sz=64" alt="Spotify" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Spotify</div>
+    <div class="service-tag">Музыкальный стриминг (ушёл с рынка РФ)</div>
+    <div class="service-date">Дата ограничения: 11 апреля 2022</div>
+    <a class="service-link" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer">open.spotify.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="netflix онлайн-кинотеатр (ушёл с рынка рф) 6 марта 2022 https://www.netflix.com">
+  <div class="service-logo" data-color="#E50914" data-abbr="NE">
+    <img src="https://www.google.com/s2/favicons?domain=netflix.com&sz=64" alt="Netflix" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Netflix</div>
+    <div class="service-tag">Онлайн-кинотеатр (ушёл с рынка РФ)</div>
+    <div class="service-date">Дата ограничения: 6 марта 2022</div>
+    <a class="service-link" href="https://www.netflix.com" target="_blank" rel="noopener noreferrer">www.netflix.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="tiktok короткие видео (ограничение работы в рф) 6 марта 2022 https://www.tiktok.com">
+  <div class="service-logo" data-color="#111827" data-abbr="TI">
+    <img src="https://www.google.com/s2/favicons?domain=tiktok.com&sz=64" alt="TikTok" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">TikTok</div>
+    <div class="service-tag">Короткие видео (ограничение работы в РФ)</div>
+    <div class="service-date">Дата ограничения: 6 марта 2022</div>
+    <a class="service-link" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer">www.tiktok.com</a>
+  </div>
+</div>
+      </div>
+      <div class="empty-msg" id="blockedEmpty">Ничего не найдено в списке заблокированных сервисов.</div>
+    </section>
+
+    <section class="section-card" id="workingSection">
+      <h2 class="section-header-working">Не заблокированные сервисы на территории Российской федерации (РФ)</h2>
+      <div class="services-grid" id="workingList">
+<div class="service-item" data-name="telegram мессенджер и каналы (частичные ограничения)  https://telegram.org">
+  <div class="service-logo" data-color="#26A5E4" data-abbr="TE">
+    <img src="https://www.google.com/s2/favicons?domain=telegram.org&sz=64" alt="Telegram" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Telegram</div>
+    <div class="service-tag">Мессенджер и каналы (частичные ограничения)</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://telegram.org" target="_blank" rel="noopener noreferrer">telegram.org</a>
+  </div>
+</div>
+<div class="service-item" data-name="steam игровая платформа и магазин  https://store.steampowered.com">
+  <div class="service-logo" data-color="#171A21" data-abbr="ST">
+    <img src="https://www.google.com/s2/favicons?domain=steampowered.com&sz=64" alt="Steam" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Steam</div>
+    <div class="service-tag">Игровая платформа и магазин</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://store.steampowered.com" target="_blank" rel="noopener noreferrer">store.steampowered.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="roblox игровая платформа (разблокирован в рф)  https://www.roblox.com">
+  <div class="service-logo" data-color="#111827" data-abbr="RO">
+    <img src="https://www.google.com/s2/favicons?domain=roblox.com&sz=64" alt="Roblox" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Roblox</div>
+    <div class="service-tag">Игровая платформа (разблокирован в РФ)</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.roblox.com" target="_blank" rel="noopener noreferrer">www.roblox.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="google поиск поисковая система  https://www.google.com">
+  <div class="service-logo" data-color="#4285F4" data-abbr="GO">
+    <img src="https://www.google.com/s2/favicons?domain=google.com&sz=64" alt="Google Поиск" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Google Поиск</div>
+    <div class="service-tag">Поисковая система</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.google.com" target="_blank" rel="noopener noreferrer">www.google.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="gmail почтовый сервис google  https://mail.google.com">
+  <div class="service-logo" data-color="#EA4335" data-abbr="GM">
+    <img src="https://www.google.com/s2/favicons?domain=mail.google.com&sz=64" alt="Gmail" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Gmail</div>
+    <div class="service-tag">Почтовый сервис Google</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://mail.google.com" target="_blank" rel="noopener noreferrer">mail.google.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="google диск / документы облачное хранилище и офисные файлы  https://drive.google.com">
+  <div class="service-logo" data-color="#34A853" data-abbr="GO">
+    <img src="https://www.google.com/s2/favicons?domain=drive.google.com&sz=64" alt="Google Диск / Документы" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Google Диск / Документы</div>
+    <div class="service-tag">Облачное хранилище и офисные файлы</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://drive.google.com" target="_blank" rel="noopener noreferrer">drive.google.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="google карты карты и навигация  https://maps.google.com">
+  <div class="service-logo" data-color="#4285F4" data-abbr="GO">
+    <img src="https://www.google.com/s2/favicons?domain=maps.google.com&sz=64" alt="Google Карты" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Google Карты</div>
+    <div class="service-tag">Карты и навигация</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://maps.google.com" target="_blank" rel="noopener noreferrer">maps.google.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="google переводчик онлайн-переводчик  https://translate.google.com">
+  <div class="service-logo" data-color="#4285F4" data-abbr="GO">
+    <img src="https://www.google.com/s2/favicons?domain=translate.google.com&sz=64" alt="Google Переводчик" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Google Переводчик</div>
+    <div class="service-tag">Онлайн-переводчик</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://translate.google.com" target="_blank" rel="noopener noreferrer">translate.google.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="wikipedia онлайн-энциклопедия  https://ru.wikipedia.org">
+  <div class="service-logo" data-color="#333333" data-abbr="WI">
+    <img src="https://www.google.com/s2/favicons?domain=wikipedia.org&sz=64" alt="Wikipedia" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Wikipedia</div>
+    <div class="service-tag">Онлайн-энциклопедия</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://ru.wikipedia.org" target="_blank" rel="noopener noreferrer">ru.wikipedia.org</a>
+  </div>
+</div>
+<div class="service-item" data-name="github хостинг исходного кода  https://github.com">
+  <div class="service-logo" data-color="#24292F" data-abbr="GI">
+    <img src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="GitHub" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">GitHub</div>
+    <div class="service-tag">Хостинг исходного кода</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://github.com" target="_blank" rel="noopener noreferrer">github.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="gitlab репозитории и devops-платформа  https://gitlab.com">
+  <div class="service-logo" data-color="#FC6D26" data-abbr="GI">
+    <img src="https://www.google.com/s2/favicons?domain=gitlab.com&sz=64" alt="GitLab" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">GitLab</div>
+    <div class="service-tag">Репозитории и DevOps-платформа</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://gitlab.com" target="_blank" rel="noopener noreferrer">gitlab.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="reddit форумы и сообщества  https://www.reddit.com">
+  <div class="service-logo" data-color="#FF4500" data-abbr="RE">
+    <img src="https://www.google.com/s2/favicons?domain=reddit.com&sz=64" alt="Reddit" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Reddit</div>
+    <div class="service-tag">Форумы и сообщества</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.reddit.com" target="_blank" rel="noopener noreferrer">www.reddit.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="pinterest каталог идей и изображений  https://ru.pinterest.com">
+  <div class="service-logo" data-color="#E60023" data-abbr="PI">
+    <img src="https://www.google.com/s2/favicons?domain=pinterest.com&sz=64" alt="Pinterest" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Pinterest</div>
+    <div class="service-tag">Каталог идей и изображений</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://ru.pinterest.com" target="_blank" rel="noopener noreferrer">ru.pinterest.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="twitch стриминговая платформа  https://www.twitch.tv">
+  <div class="service-logo" data-color="#9146FF" data-abbr="TW">
+    <img src="https://www.google.com/s2/favicons?domain=twitch.tv&sz=64" alt="Twitch" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Twitch</div>
+    <div class="service-tag">Стриминговая платформа</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.twitch.tv" target="_blank" rel="noopener noreferrer">www.twitch.tv</a>
+  </div>
+</div>
+<div class="service-item" data-name="aliexpress международный маркетплейс  https://aliexpress.ru">
+  <div class="service-logo" data-color="#FF4747" data-abbr="AL">
+    <img src="https://www.google.com/s2/favicons?domain=aliexpress.ru&sz=64" alt="AliExpress" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">AliExpress</div>
+    <div class="service-tag">Международный маркетплейс</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://aliexpress.ru" target="_blank" rel="noopener noreferrer">aliexpress.ru</a>
+  </div>
+</div>
+<div class="service-item" data-name="zoom видеоконференции  https://zoom.us">
+  <div class="service-logo" data-color="#0B5CFF" data-abbr="ZO">
+    <img src="https://www.google.com/s2/favicons?domain=zoom.us&sz=64" alt="Zoom" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Zoom</div>
+    <div class="service-tag">Видеоконференции</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://zoom.us" target="_blank" rel="noopener noreferrer">zoom.us</a>
+  </div>
+</div>
+<div class="service-item" data-name="epic games store игровой магазин и лаунчер  https://store.epicgames.com">
+  <div class="service-logo" data-color="#2A2A2A" data-abbr="EP">
+    <img src="https://www.google.com/s2/favicons?domain=epicgames.com&sz=64" alt="Epic Games Store" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Epic Games Store</div>
+    <div class="service-tag">Игровой магазин и лаунчер</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://store.epicgames.com" target="_blank" rel="noopener noreferrer">store.epicgames.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="app store (apple) магазин приложений ios  https://www.apple.com/ru/app-store/">
+  <div class="service-logo" data-color="#0D96F6" data-abbr="AP">
+    <img src="https://www.google.com/s2/favicons?domain=apple.com&sz=64" alt="App Store (Apple)" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">App Store (Apple)</div>
+    <div class="service-tag">Магазин приложений iOS</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.apple.com/ru/app-store/" target="_blank" rel="noopener noreferrer">www.apple.com/ru/app-store/</a>
+  </div>
+</div>
+<div class="service-item" data-name="google play магазин приложений android  https://play.google.com">
+  <div class="service-logo" data-color="#01875F" data-abbr="GO">
+    <img src="https://www.google.com/s2/favicons?domain=play.google.com&sz=64" alt="Google Play" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Google Play</div>
+    <div class="service-tag">Магазин приложений Android</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://play.google.com" target="_blank" rel="noopener noreferrer">play.google.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="bing поисковая система microsoft  https://www.bing.com">
+  <div class="service-logo" data-color="#008373" data-abbr="BI">
+    <img src="https://www.google.com/s2/favicons?domain=bing.com&sz=64" alt="Bing" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Bing</div>
+    <div class="service-tag">Поисковая система Microsoft</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.bing.com" target="_blank" rel="noopener noreferrer">www.bing.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="duckduckgo поисковая система  https://duckduckgo.com">
+  <div class="service-logo" data-color="#DE5833" data-abbr="DU">
+    <img src="https://www.google.com/s2/favicons?domain=duckduckgo.com&sz=64" alt="DuckDuckGo" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">DuckDuckGo</div>
+    <div class="service-tag">Поисковая система</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://duckduckgo.com" target="_blank" rel="noopener noreferrer">duckduckgo.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="yahoo поисковик и почта  https://www.yahoo.com">
+  <div class="service-logo" data-color="#6001D2" data-abbr="YA">
+    <img src="https://www.google.com/s2/favicons?domain=yahoo.com&sz=64" alt="Yahoo" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Yahoo</div>
+    <div class="service-tag">Поисковик и почта</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.yahoo.com" target="_blank" rel="noopener noreferrer">www.yahoo.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="microsoft outlook почтовый сервис  https://outlook.live.com">
+  <div class="service-logo" data-color="#0078D4" data-abbr="MI">
+    <img src="https://www.google.com/s2/favicons?domain=outlook.live.com&sz=64" alt="Microsoft Outlook" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Microsoft Outlook</div>
+    <div class="service-tag">Почтовый сервис</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://outlook.live.com" target="_blank" rel="noopener noreferrer">outlook.live.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="microsoft teams корпоративные чаты и звонки  https://www.microsoft.com/microsoft-teams">
+  <div class="service-logo" data-color="#6264A7" data-abbr="MI">
+    <img src="https://www.google.com/s2/favicons?domain=microsoft.com&sz=64" alt="Microsoft Teams" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Microsoft Teams</div>
+    <div class="service-tag">Корпоративные чаты и звонки</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.microsoft.com/microsoft-teams" target="_blank" rel="noopener noreferrer">www.microsoft.com/microsoft-teams</a>
+  </div>
+</div>
+<div class="service-item" data-name="figma онлайн-редактор интерфейсов  https://www.figma.com">
+  <div class="service-logo" data-color="#F24E1E" data-abbr="FI">
+    <img src="https://www.google.com/s2/favicons?domain=figma.com&sz=64" alt="Figma" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Figma</div>
+    <div class="service-tag">Онлайн-редактор интерфейсов</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.figma.com" target="_blank" rel="noopener noreferrer">www.figma.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="notion база знаний и заметки  https://www.notion.so">
+  <div class="service-logo" data-color="#111827" data-abbr="NO">
+    <img src="https://www.google.com/s2/favicons?domain=notion.so&sz=64" alt="Notion" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Notion</div>
+    <div class="service-tag">База знаний и заметки</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.notion.so" target="_blank" rel="noopener noreferrer">www.notion.so</a>
+  </div>
+</div>
+<div class="service-item" data-name="trello канбан-доски и задачи  https://trello.com">
+  <div class="service-logo" data-color="#0052CC" data-abbr="TR">
+    <img src="https://www.google.com/s2/favicons?domain=trello.com&sz=64" alt="Trello" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Trello</div>
+    <div class="service-tag">Канбан-доски и задачи</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://trello.com" target="_blank" rel="noopener noreferrer">trello.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="miro онлайн-доски для команд  https://miro.com">
+  <div class="service-logo" data-color="#FFD02F" data-abbr="MI">
+    <img src="https://www.google.com/s2/favicons?domain=miro.com&sz=64" alt="Miro" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Miro</div>
+    <div class="service-tag">Онлайн-доски для команд</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://miro.com" target="_blank" rel="noopener noreferrer">miro.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="behance портфолио дизайнеров  https://www.behance.net">
+  <div class="service-logo" data-color="#1769FF" data-abbr="BE">
+    <img src="https://www.google.com/s2/favicons?domain=behance.net&sz=64" alt="Behance" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Behance</div>
+    <div class="service-tag">Портфолио дизайнеров</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.behance.net" target="_blank" rel="noopener noreferrer">www.behance.net</a>
+  </div>
+</div>
+<div class="service-item" data-name="dribbble сообщество дизайнеров  https://dribbble.com">
+  <div class="service-logo" data-color="#EA4C89" data-abbr="DR">
+    <img src="https://www.google.com/s2/favicons?domain=dribbble.com&sz=64" alt="Dribbble" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Dribbble</div>
+    <div class="service-tag">Сообщество дизайнеров</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://dribbble.com" target="_blank" rel="noopener noreferrer">dribbble.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="stack overflow вопросы и ответы для программистов  https://stackoverflow.com">
+  <div class="service-logo" data-color="#F48024" data-abbr="ST">
+    <img src="https://www.google.com/s2/favicons?domain=stackoverflow.com&sz=64" alt="Stack Overflow" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Stack Overflow</div>
+    <div class="service-tag">Вопросы и ответы для программистов</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://stackoverflow.com" target="_blank" rel="noopener noreferrer">stackoverflow.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="codepen онлайн-песочница для веб-разработки  https://codepen.io">
+  <div class="service-logo" data-color="#111827" data-abbr="CO">
+    <img src="https://www.google.com/s2/favicons?domain=codepen.io&sz=64" alt="CodePen" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">CodePen</div>
+    <div class="service-tag">Онлайн-песочница для веб-разработки</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://codepen.io" target="_blank" rel="noopener noreferrer">codepen.io</a>
+  </div>
+</div>
+<div class="service-item" data-name="flickr фотохостинг  https://www.flickr.com">
+  <div class="service-logo" data-color="#0063DC" data-abbr="FL">
+    <img src="https://www.google.com/s2/favicons?domain=flickr.com&sz=64" alt="Flickr" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Flickr</div>
+    <div class="service-tag">Фотохостинг</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.flickr.com" target="_blank" rel="noopener noreferrer">www.flickr.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="imgur хостинг картинок и мемов  https://imgur.com">
+  <div class="service-logo" data-color="#1BB76E" data-abbr="IM">
+    <img src="https://www.google.com/s2/favicons?domain=imgur.com&sz=64" alt="Imgur" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Imgur</div>
+    <div class="service-tag">Хостинг картинок и мемов</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://imgur.com" target="_blank" rel="noopener noreferrer">imgur.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="giphy каталог gif-анимаций  https://giphy.com">
+  <div class="service-logo" data-color="#111827" data-abbr="GI">
+    <img src="https://www.google.com/s2/favicons?domain=giphy.com&sz=64" alt="Giphy" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Giphy</div>
+    <div class="service-tag">Каталог GIF-анимаций</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://giphy.com" target="_blank" rel="noopener noreferrer">giphy.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="tenor поиск gif-изображений  https://tenor.com">
+  <div class="service-logo" data-color="#2563EB" data-abbr="TE">
+    <img src="https://www.google.com/s2/favicons?domain=tenor.com&sz=64" alt="Tenor" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Tenor</div>
+    <div class="service-tag">Поиск GIF-изображений</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://tenor.com" target="_blank" rel="noopener noreferrer">tenor.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="imdb база данных о кино и сериалах  https://www.imdb.com">
+  <div class="service-logo" data-color="#F5C518" data-abbr="IM">
+    <img src="https://www.google.com/s2/favicons?domain=imdb.com&sz=64" alt="IMDb" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">IMDb</div>
+    <div class="service-tag">База данных о кино и сериалах</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.imdb.com" target="_blank" rel="noopener noreferrer">www.imdb.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="letterboxd соцсеть для любителей кино  https://letterboxd.com">
+  <div class="service-logo" data-color="#00E054" data-abbr="LE">
+    <img src="https://www.google.com/s2/favicons?domain=letterboxd.com&sz=64" alt="Letterboxd" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Letterboxd</div>
+    <div class="service-tag">Соцсеть для любителей кино</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://letterboxd.com" target="_blank" rel="noopener noreferrer">letterboxd.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="goodreads соцсеть и каталог книг  https://www.goodreads.com">
+  <div class="service-logo" data-color="#553B08" data-abbr="GO">
+    <img src="https://www.google.com/s2/favicons?domain=goodreads.com&sz=64" alt="Goodreads" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Goodreads</div>
+    <div class="service-tag">Соцсеть и каталог книг</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.goodreads.com" target="_blank" rel="noopener noreferrer">www.goodreads.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="shazam распознавание музыки  https://www.shazam.com">
+  <div class="service-logo" data-color="#0088FF" data-abbr="SH">
+    <img src="https://www.google.com/s2/favicons?domain=shazam.com&sz=64" alt="Shazam" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Shazam</div>
+    <div class="service-tag">Распознавание музыки</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.shazam.com" target="_blank" rel="noopener noreferrer">www.shazam.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="genius тексты песен и аннотации  https://genius.com">
+  <div class="service-logo" data-color="#CA8A04" data-abbr="GE">
+    <img src="https://www.google.com/s2/favicons?domain=genius.com&sz=64" alt="Genius" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Genius</div>
+    <div class="service-tag">Тексты песен и аннотации</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://genius.com" target="_blank" rel="noopener noreferrer">genius.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="bandcamp независимая музыкальная площадка  https://bandcamp.com">
+  <div class="service-logo" data-color="#1DA0C3" data-abbr="BA">
+    <img src="https://www.google.com/s2/favicons?domain=bandcamp.com&sz=64" alt="Bandcamp" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Bandcamp</div>
+    <div class="service-tag">Независимая музыкальная площадка</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://bandcamp.com" target="_blank" rel="noopener noreferrer">bandcamp.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="duolingo изучение иностранных языков  https://www.duolingo.com">
+  <div class="service-logo" data-color="#58CC02" data-abbr="DU">
+    <img src="https://www.google.com/s2/favicons?domain=duolingo.com&sz=64" alt="Duolingo" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Duolingo</div>
+    <div class="service-tag">Изучение иностранных языков</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.duolingo.com" target="_blank" rel="noopener noreferrer">www.duolingo.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="quizlet карточки для запоминания  https://quizlet.com">
+  <div class="service-logo" data-color="#4255FF" data-abbr="QU">
+    <img src="https://www.google.com/s2/favicons?domain=quizlet.com&sz=64" alt="Quizlet" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Quizlet</div>
+    <div class="service-tag">Карточки для запоминания</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://quizlet.com" target="_blank" rel="noopener noreferrer">quizlet.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="coursera онлайн-курсы университетов  https://www.coursera.org">
+  <div class="service-logo" data-color="#0056D2" data-abbr="CO">
+    <img src="https://www.google.com/s2/favicons?domain=coursera.org&sz=64" alt="Coursera" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Coursera</div>
+    <div class="service-tag">Онлайн-курсы университетов</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.coursera.org" target="_blank" rel="noopener noreferrer">www.coursera.org</a>
+  </div>
+</div>
+<div class="service-item" data-name="khan academy бесплатное онлайн-образование  https://www.khanacademy.org">
+  <div class="service-logo" data-color="#14BF96" data-abbr="KH">
+    <img src="https://www.google.com/s2/favicons?domain=khanacademy.org&sz=64" alt="Khan Academy" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Khan Academy</div>
+    <div class="service-tag">Бесплатное онлайн-образование</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.khanacademy.org" target="_blank" rel="noopener noreferrer">www.khanacademy.org</a>
+  </div>
+</div>
+<div class="service-item" data-name="trip.com бронирование отелей и билетов  https://ru.trip.com">
+  <div class="service-logo" data-color="#287DFA" data-abbr="TR">
+    <img src="https://www.google.com/s2/favicons?domain=trip.com&sz=64" alt="Trip.com" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Trip.com</div>
+    <div class="service-tag">Бронирование отелей и билетов</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://ru.trip.com" target="_blank" rel="noopener noreferrer">ru.trip.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="agoda бронирование жилья  https://www.agoda.com">
+  <div class="service-logo" data-color="#5392F9" data-abbr="AG">
+    <img src="https://www.google.com/s2/favicons?domain=agoda.com&sz=64" alt="Agoda" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Agoda</div>
+    <div class="service-tag">Бронирование жилья</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.agoda.com" target="_blank" rel="noopener noreferrer">www.agoda.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="booking.com поиск отелей за рубежом  https://www.booking.com">
+  <div class="service-logo" data-color="#003580" data-abbr="BO">
+    <img src="https://www.google.com/s2/favicons?domain=booking.com&sz=64" alt="Booking.com" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Booking.com</div>
+    <div class="service-tag">Поиск отелей за рубежом</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.booking.com" target="_blank" rel="noopener noreferrer">www.booking.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="skyscanner поиск авиабилетов  https://www.skyscanner.net">
+  <div class="service-logo" data-color="#0770E3" data-abbr="SK">
+    <img src="https://www.google.com/s2/favicons?domain=skyscanner.net&sz=64" alt="Skyscanner" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Skyscanner</div>
+    <div class="service-tag">Поиск авиабилетов</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.skyscanner.net" target="_blank" rel="noopener noreferrer">www.skyscanner.net</a>
+  </div>
+</div>
+<div class="service-item" data-name="battle.net игровой лаунчер blizzard  https://www.blizzard.com">
+  <div class="service-logo" data-color="#0074E0" data-abbr="BA">
+    <img src="https://www.google.com/s2/favicons?domain=blizzard.com&sz=64" alt="Battle.net" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Battle.net</div>
+    <div class="service-tag">Игровой лаунчер Blizzard</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.blizzard.com" target="_blank" rel="noopener noreferrer">www.blizzard.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="ea app игровой клиент electronic arts  https://www.ea.com">
+  <div class="service-logo" data-color="#FF4747" data-abbr="EA">
+    <img src="https://www.google.com/s2/favicons?domain=ea.com&sz=64" alt="EA App" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">EA App</div>
+    <div class="service-tag">Игровой клиент Electronic Arts</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.ea.com" target="_blank" rel="noopener noreferrer">www.ea.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="ubisoft connect игровой клиент ubisoft  https://www.ubisoft.com">
+  <div class="service-logo" data-color="#0070FF" data-abbr="UB">
+    <img src="https://www.google.com/s2/favicons?domain=ubisoft.com&sz=64" alt="Ubisoft Connect" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Ubisoft Connect</div>
+    <div class="service-tag">Игровой клиент Ubisoft</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.ubisoft.com" target="_blank" rel="noopener noreferrer">www.ubisoft.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="gog.com цифровой магазин игр без drm  https://www.gog.com">
+  <div class="service-logo" data-color="#86328A" data-abbr="GO">
+    <img src="https://www.google.com/s2/favicons?domain=gog.com&sz=64" alt="GOG.com" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">GOG.com</div>
+    <div class="service-tag">Цифровой магазин игр без DRM</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.gog.com" target="_blank" rel="noopener noreferrer">www.gog.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="itch.io платформа инди-игр  https://itch.io">
+  <div class="service-logo" data-color="#FA5C5C" data-abbr="IT">
+    <img src="https://www.google.com/s2/favicons?domain=itch.io&sz=64" alt="Itch.io" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Itch.io</div>
+    <div class="service-tag">Платформа инди-игр</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://itch.io" target="_blank" rel="noopener noreferrer">itch.io</a>
+  </div>
+</div>
+<div class="service-item" data-name="nexus mods каталог модификаций для игр  https://www.nexusmods.com">
+  <div class="service-logo" data-color="#DA8E35" data-abbr="NE">
+    <img src="https://www.google.com/s2/favicons?domain=nexusmods.com&sz=64" alt="Nexus Mods" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Nexus Mods</div>
+    <div class="service-tag">Каталог модификаций для игр</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.nexusmods.com" target="_blank" rel="noopener noreferrer">www.nexusmods.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="curseforge моды и аддоны для игр  https://www.curseforge.com">
+  <div class="service-logo" data-color="#F16436" data-abbr="CU">
+    <img src="https://www.google.com/s2/favicons?domain=curseforge.com&sz=64" alt="CurseForge" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">CurseForge</div>
+    <div class="service-tag">Моды и аддоны для игр</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.curseforge.com" target="_blank" rel="noopener noreferrer">www.curseforge.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="modrinth платформа модов minecraft  https://modrinth.com">
+  <div class="service-logo" data-color="#1BD96A" data-abbr="MO">
+    <img src="https://www.google.com/s2/favicons?domain=modrinth.com&sz=64" alt="Modrinth" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Modrinth</div>
+    <div class="service-tag">Платформа модов Minecraft</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://modrinth.com" target="_blank" rel="noopener noreferrer">modrinth.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="lichess бесплатные онлайн-шахматы  https://lichess.org">
+  <div class="service-logo" data-color="#111827" data-abbr="LI">
+    <img src="https://www.google.com/s2/favicons?domain=lichess.org&sz=64" alt="Lichess" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Lichess</div>
+    <div class="service-tag">Бесплатные онлайн-шахматы</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://lichess.org" target="_blank" rel="noopener noreferrer">lichess.org</a>
+  </div>
+</div>
+<div class="service-item" data-name="hugging face платформа моделей ии и датасетов  https://huggingface.co">
+  <div class="service-logo" data-color="#D97706" data-abbr="HU">
+    <img src="https://www.google.com/s2/favicons?domain=huggingface.co&sz=64" alt="Hugging Face" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Hugging Face</div>
+    <div class="service-tag">Платформа моделей ИИ и датасетов</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://huggingface.co" target="_blank" rel="noopener noreferrer">huggingface.co</a>
+  </div>
+</div>
+<div class="service-item" data-name="kaggle сообщество data science и ml  https://www.kaggle.com">
+  <div class="service-logo" data-color="#20BEFF" data-abbr="KA">
+    <img src="https://www.google.com/s2/favicons?domain=kaggle.com&sz=64" alt="Kaggle" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">Kaggle</div>
+    <div class="service-tag">Сообщество Data Science и ML</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.kaggle.com" target="_blank" rel="noopener noreferrer">www.kaggle.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="wechat мессенджер и экосистема  https://www.wechat.com">
+  <div class="service-logo" data-color="#07C160" data-abbr="WE">
+    <img src="https://www.google.com/s2/favicons?domain=wechat.com&sz=64" alt="WeChat" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">WeChat</div>
+    <div class="service-tag">Мессенджер и экосистема</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.wechat.com" target="_blank" rel="noopener noreferrer">www.wechat.com</a>
+  </div>
+</div>
+<div class="service-item" data-name="imo мессенджер и видеозвонки  https://imo.im">
+  <div class="service-logo" data-color="#00A8FF" data-abbr="IM">
+    <img src="https://www.google.com/s2/favicons?domain=imo.im&sz=64" alt="IMO" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">IMO</div>
+    <div class="service-tag">Мессенджер и видеозвонки</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://imo.im" target="_blank" rel="noopener noreferrer">imo.im</a>
+  </div>
+</div>
+<div class="service-item" data-name="line мессенджер  https://line.me">
+  <div class="service-logo" data-color="#00C300" data-abbr="LI">
+    <img src="https://www.google.com/s2/favicons?domain=line.me&sz=64" alt="LINE" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">LINE</div>
+    <div class="service-tag">Мессенджер</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://line.me" target="_blank" rel="noopener noreferrer">line.me</a>
+  </div>
+</div>
+<div class="service-item" data-name="kakaotalk мессенджер  https://www.kakaocorp.com">
+  <div class="service-logo" data-color="#D97706" data-abbr="KA">
+    <img src="https://www.google.com/s2/favicons?domain=kakaocorp.com&sz=64" alt="KakaoTalk" loading="lazy" onerror="var p=this.parentElement;p.style.backgroundColor=p.dataset.color;p.style.borderColor='transparent';p.textContent=p.dataset.abbr;" />
+  </div>
+  <div class="service-info">
+    <div class="service-name">KakaoTalk</div>
+    <div class="service-tag">Мессенджер</div>
+    <div class="service-date-working">Статус: не заблокирован в РФ</div>
+    <a class="service-link" href="https://www.kakaocorp.com" target="_blank" rel="noopener noreferrer">www.kakaocorp.com</a>
+  </div>
+</div>
+      </div>
+      <div class="empty-msg" id="workingEmpty">Ничего не найдено в списке не заблокированных сервисов.</div>
+      <p class="note">* У части иностранных сервисов в РФ могут быть недоступны отдельные платные функции или разделы по решению самих зарубежных правообладателей.</p>
+    </section>
+  </main>
+
+  <footer class="disclaimer-footer">
+    <div class="disclaimer-inner">
+      <div class="disclaimer-title">Дисклеймер</div>
+      <p>«Роскомблокор» является независимым информационно-справочным проектом и не связан с Роскомнадзором или иными государственными органами РФ. Сведения о доступности сервисов собраны из открытых источников и носят ознакомительный характер.</p>
+    </div>
+  </footer>
+
+  <textarea id="embeddedReportText" style="display:none;">=================================================================
+РОСКОМБЛОКОР — ПОЛНЫЙ РЕЕСТР СЕРВИСОВ В РОССИЙСКОЙ ФЕДЕРАЦИИ (РФ)
+=================================================================
+
+Всего в списке заблокированных / ограниченных: 45
+Всего в списке работающих (не заблокированных): 65
+
+-----------------------------------------------------------------
+1. ЗАБЛОКИРОВАННЫЕ И ОГРАНИЧЕННЫЕ СЕРВИСЫ НА ТЕРРИТОРИИ РФ
+-----------------------------------------------------------------
+1. YouTube — Видеохостинг (замедление и удаление из НСДИ)
+   Дата ограничения: июль 2024 / февраль 2026
+   Ссылка: https://www.youtube.com
+2. WhatsApp — Мессенджер (Meta*)
+   Дата ограничения: 28 ноября 2025 / 11 февраля 2026
+   Ссылка: https://www.whatsapp.com
+3. Discord — Мессенджер и голосовые чаты
+   Дата ограничения: 8 октября 2024
+   Ссылка: https://discord.com
+4. Instagram — Социальная сеть (Meta*)
+   Дата ограничения: 14 марта 2022
+   Ссылка: https://www.instagram.com
+5. Facebook — Социальная сеть (Meta*)
+   Дата ограничения: 4 марта 2022
+   Ссылка: https://www.facebook.com
+6. X (Twitter) — Сеть микроблогов
+   Дата ограничения: 4 марта 2022
+   Ссылка: https://x.com
+7. Viber — Мессенджер
+   Дата ограничения: 13 декабря 2024
+   Ссылка: https://www.viber.com
+8. Signal — Защищённый мессенджер
+   Дата ограничения: 9 августа 2024
+   Ссылка: https://signal.org
+9. Snapchat — Мессенджер и фотосервис
+   Дата ограничения: 4 декабря 2025
+   Ссылка: https://www.snapchat.com
+10. FaceTime — Видеозвонки Apple
+   Дата ограничения: 4 декабря 2025
+   Ссылка: https://apps.apple.com/app/facetime/id1110145091
+11. DeepL — Нейросетевой переводчик (ограничен доступ для РФ самой компанией)
+   Дата ограничения: 18 июня 2025
+   Ссылка: https://www.deepl.com
+12. LinkedIn — Деловая социальная сеть
+   Дата ограничения: 17 ноября 2016
+   Ссылка: https://www.linkedin.com
+13. SoundCloud — Музыкальная платформа
+   Дата ограничения: 1 октября 2022
+   Ссылка: https://soundcloud.com
+14. Patreon — Платформа подписок
+   Дата ограничения: 6 августа 2022
+   Ссылка: https://www.patreon.com
+15. Medium — Блог-платформа
+   Дата ограничения: 1 июня 2023
+   Ссылка: https://medium.com
+16. Chess.com — Онлайн-шахматы
+   Дата ограничения: 24 апреля 2022
+   Ссылка: https://www.chess.com
+17. Speedtest (Ookla) — Тест скорости интернета
+   Дата ограничения: 30 июля 2025
+   Ссылка: https://www.speedtest.net
+18. Proton Mail — Почтовый сервис
+   Дата ограничения: 29 января 2020
+   Ссылка: https://proton.me/mail
+19. Tor Browser — Анонимный браузер
+   Дата ограничения: 7 декабря 2021
+   Ссылка: https://www.torproject.org
+20. Vimeo — Видеохостинг
+   Дата ограничения: 24 февраля 2023
+   Ссылка: https://vimeo.com
+21. Quora — Сервис вопросов и ответов
+   Дата ограничения: 2023
+   Ссылка: https://www.quora.com
+22. DeviantArt — Сообщество художников
+   Дата ограничения: 2023
+   Ссылка: https://www.deviantart.com
+23. Wattpad — Платформа для чтения и историй
+   Дата ограничения: 2023
+   Ссылка: https://www.wattpad.com
+24. Ficbook (Фикбук) — Сайт с фанфиками
+   Дата ограничения: 12 июля 2024
+   Ссылка: https://ficbook.net
+25. Envato Elements — Библиотека графики и шаблонов
+   Дата ограничения: 16 июля 2024
+   Ссылка: https://elements.envato.com
+26. Metacritic — Агрегатор оценок игр и кино
+   Дата ограничения: 19 октября 2022
+   Ссылка: https://www.metacritic.com
+27. WordPress.com — Платформа блогов и сайтов
+   Дата ограничения: 2024
+   Ссылка: https://wordpress.com
+28. Threads — Социальная сеть (Meta*)
+   Дата ограничения: 2023
+   Ссылка: https://www.threads.net
+29. Element (Matrix) — Децентрализованный мессенджер
+   Дата ограничения: 2024
+   Ссылка: https://element.io
+30. Session — Анонимный мессенджер
+   Дата ограничения: 2024
+   Ссылка: https://getsession.org
+31. Threema — Защищённый мессенджер
+   Дата ограничения: 2023
+   Ссылка: https://threema.ch
+32. Zello — Интернет-рация
+   Дата ограничения: 4 марта 2022
+   Ссылка: https://zello.com
+33. News.Google — Новостной агрегатор Google
+   Дата ограничения: 23 марта 2022
+   Ссылка: https://news.google.com
+34. BBC News — Информационный портал
+   Дата ограничения: 4 марта 2022
+   Ссылка: https://www.bbc.com
+35. Deutsche Welle (DW) — Медиапортал
+   Дата ограничения: 4 марта 2022
+   Ссылка: https://www.dw.com
+36. Euronews — Новостной телеканал и сайт
+   Дата ограничения: 21 марта 2022
+   Ссылка: https://www.euronews.com
+37. Jut.su — Аниме-портал
+   Дата ограничения: декабрь 2024
+   Ссылка: https://jut.su
+38. AnimeGO — Онлайн-просмотр аниме
+   Дата ограничения: декабрь 2024
+   Ссылка: https://animego.org
+39. Last.fm — Музыкальный скробблер и каталог
+   Дата ограничения: 2023
+   Ссылка: https://www.last.fm
+40. Tutanota (Tuta) — Защищённая почта
+   Дата ограничения: 15 февраля 2020
+   Ссылка: https://tuta.com
+41. Change.org — Платформа онлайн-петиций
+   Дата ограничения: 2022
+   Ссылка: https://www.change.org
+42. BestChange — Мониторинг обменников
+   Дата ограничения: февраль 2025
+   Ссылка: https://www.bestchange.ru
+43. Spotify — Музыкальный стриминг (ушёл с рынка РФ)
+   Дата ограничения: 11 апреля 2022
+   Ссылка: https://open.spotify.com
+44. Netflix — Онлайн-кинотеатр (ушёл с рынка РФ)
+   Дата ограничения: 6 марта 2022
+   Ссылка: https://www.netflix.com
+45. TikTok — Короткие видео (ограничение работы в РФ)
+   Дата ограничения: 6 марта 2022
+   Ссылка: https://www.tiktok.com
+
+-----------------------------------------------------------------
+2. НЕ ЗАБЛОКИРОВАННЫЕ (РАБОТАЮЩИЕ) СЕРВИСЫ НА ТЕРРИТОРИИ РФ
+-----------------------------------------------------------------
+1. Telegram — Мессенджер и каналы (частичные ограничения)
+   Статус: не заблокирован в РФ
+   Ссылка: https://telegram.org
+2. Steam — Игровая платформа и магазин
+   Статус: не заблокирован в РФ
+   Ссылка: https://store.steampowered.com
+3. Roblox — Игровая платформа (разблокирован в РФ)
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.roblox.com
+4. Google Поиск — Поисковая система
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.google.com
+5. Gmail — Почтовый сервис Google
+   Статус: не заблокирован в РФ
+   Ссылка: https://mail.google.com
+6. Google Диск / Документы — Облачное хранилище и офисные файлы
+   Статус: не заблокирован в РФ
+   Ссылка: https://drive.google.com
+7. Google Карты — Карты и навигация
+   Статус: не заблокирован в РФ
+   Ссылка: https://maps.google.com
+8. Google Переводчик — Онлайн-переводчик
+   Статус: не заблокирован в РФ
+   Ссылка: https://translate.google.com
+9. Wikipedia — Онлайн-энциклопедия
+   Статус: не заблокирован в РФ
+   Ссылка: https://ru.wikipedia.org
+10. GitHub — Хостинг исходного кода
+   Статус: не заблокирован в РФ
+   Ссылка: https://github.com
+11. GitLab — Репозитории и DevOps-платформа
+   Статус: не заблокирован в РФ
+   Ссылка: https://gitlab.com
+12. Reddit — Форумы и сообщества
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.reddit.com
+13. Pinterest — Каталог идей и изображений
+   Статус: не заблокирован в РФ
+   Ссылка: https://ru.pinterest.com
+14. Twitch — Стриминговая платформа
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.twitch.tv
+15. AliExpress — Международный маркетплейс
+   Статус: не заблокирован в РФ
+   Ссылка: https://aliexpress.ru
+16. Zoom — Видеоконференции
+   Статус: не заблокирован в РФ
+   Ссылка: https://zoom.us
+17. Epic Games Store — Игровой магазин и лаунчер
+   Статус: не заблокирован в РФ
+   Ссылка: https://store.epicgames.com
+18. App Store (Apple) — Магазин приложений iOS
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.apple.com/ru/app-store/
+19. Google Play — Магазин приложений Android
+   Статус: не заблокирован в РФ
+   Ссылка: https://play.google.com
+20. Bing — Поисковая система Microsoft
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.bing.com
+21. DuckDuckGo — Поисковая система
+   Статус: не заблокирован в РФ
+   Ссылка: https://duckduckgo.com
+22. Yahoo — Поисковик и почта
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.yahoo.com
+23. Microsoft Outlook — Почтовый сервис
+   Статус: не заблокирован в РФ
+   Ссылка: https://outlook.live.com
+24. Microsoft Teams — Корпоративные чаты и звонки
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.microsoft.com/microsoft-teams
+25. Figma — Онлайн-редактор интерфейсов
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.figma.com
+26. Notion — База знаний и заметки
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.notion.so
+27. Trello — Канбан-доски и задачи
+   Статус: не заблокирован в РФ
+   Ссылка: https://trello.com
+28. Miro — Онлайн-доски для команд
+   Статус: не заблокирован в РФ
+   Ссылка: https://miro.com
+29. Behance — Портфолио дизайнеров
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.behance.net
+30. Dribbble — Сообщество дизайнеров
+   Статус: не заблокирован в РФ
+   Ссылка: https://dribbble.com
+31. Stack Overflow — Вопросы и ответы для программистов
+   Статус: не заблокирован в РФ
+   Ссылка: https://stackoverflow.com
+32. CodePen — Онлайн-песочница для веб-разработки
+   Статус: не заблокирован в РФ
+   Ссылка: https://codepen.io
+33. Flickr — Фотохостинг
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.flickr.com
+34. Imgur — Хостинг картинок и мемов
+   Статус: не заблокирован в РФ
+   Ссылка: https://imgur.com
+35. Giphy — Каталог GIF-анимаций
+   Статус: не заблокирован в РФ
+   Ссылка: https://giphy.com
+36. Tenor — Поиск GIF-изображений
+   Статус: не заблокирован в РФ
+   Ссылка: https://tenor.com
+37. IMDb — База данных о кино и сериалах
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.imdb.com
+38. Letterboxd — Соцсеть для любителей кино
+   Статус: не заблокирован в РФ
+   Ссылка: https://letterboxd.com
+39. Goodreads — Соцсеть и каталог книг
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.goodreads.com
+40. Shazam — Распознавание музыки
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.shazam.com
+41. Genius — Тексты песен и аннотации
+   Статус: не заблокирован в РФ
+   Ссылка: https://genius.com
+42. Bandcamp — Независимая музыкальная площадка
+   Статус: не заблокирован в РФ
+   Ссылка: https://bandcamp.com
+43. Duolingo — Изучение иностранных языков
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.duolingo.com
+44. Quizlet — Карточки для запоминания
+   Статус: не заблокирован в РФ
+   Ссылка: https://quizlet.com
+45. Coursera — Онлайн-курсы университетов
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.coursera.org
+46. Khan Academy — Бесплатное онлайн-образование
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.khanacademy.org
+47. Trip.com — Бронирование отелей и билетов
+   Статус: не заблокирован в РФ
+   Ссылка: https://ru.trip.com
+48. Agoda — Бронирование жилья
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.agoda.com
+49. Booking.com — Поиск отелей за рубежом
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.booking.com
+50. Skyscanner — Поиск авиабилетов
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.skyscanner.net
+51. Battle.net — Игровой лаунчер Blizzard
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.blizzard.com
+52. EA App — Игровой клиент Electronic Arts
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.ea.com
+53. Ubisoft Connect — Игровой клиент Ubisoft
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.ubisoft.com
+54. GOG.com — Цифровой магазин игр без DRM
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.gog.com
+55. Itch.io — Платформа инди-игр
+   Статус: не заблокирован в РФ
+   Ссылка: https://itch.io
+56. Nexus Mods — Каталог модификаций для игр
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.nexusmods.com
+57. CurseForge — Моды и аддоны для игр
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.curseforge.com
+58. Modrinth — Платформа модов Minecraft
+   Статус: не заблокирован в РФ
+   Ссылка: https://modrinth.com
+59. Lichess — Бесплатные онлайн-шахматы
+   Статус: не заблокирован в РФ
+   Ссылка: https://lichess.org
+60. Hugging Face — Платформа моделей ИИ и датасетов
+   Статус: не заблокирован в РФ
+   Ссылка: https://huggingface.co
+61. Kaggle — Сообщество Data Science и ML
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.kaggle.com
+62. WeChat — Мессенджер и экосистема
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.wechat.com
+63. IMO — Мессенджер и видеозвонки
+   Статус: не заблокирован в РФ
+   Ссылка: https://imo.im
+64. LINE — Мессенджер
+   Статус: не заблокирован в РФ
+   Ссылка: https://line.me
+65. KakaoTalk — Мессенджер
+   Статус: не заблокирован в РФ
+   Ссылка: https://www.kakaocorp.com
+
+=================================================================
+Дисклеймер: «Роскомблокор» является независимым информационно-справочным
+проектом и не связан с Роскомнадзором или иными госорганами РФ.</textarea>
+
+  <script>
+    function updateVisibility() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      ["blocked", "working"].forEach(function (type) {
+        const list = document.getElementById(type + "List");
+        const empty = document.getElementById(type + "Empty");
+        let visibleCount = 0;
+        list.querySelectorAll(".service-item").forEach(function (card) {
+          const match = card.getAttribute("data-name").includes(query);
+          card.style.display = match ? "flex" : "none";
+          if (match) visibleCount++;
+        });
+        empty.style.display = visibleCount === 0 ? "block" : "none";
+      });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", updateVisibility);
+
+    document.querySelectorAll(".filter-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
+        this.classList.add("active");
+        const filter = this.getAttribute("data-filter");
+        document.getElementById("blockedSection").style.display = filter === "all" || filter === "blocked" ? "block" : "none";
+        document.getElementById("workingSection").style.display = filter === "all" || filter === "working" ? "block" : "none";
+      });
+    });
+
+    document.getElementById("downloadReportBtn").addEventListener("click", function () {
+      const text = document.getElementById("embeddedReportText").value;
+      const filename = "spisok-servisov-rf.txt";
+      const statusBox = document.getElementById("downloadStatus");
+      try {
+        const blob = new Blob(["\uFEFF" + text], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        statusBox.style.display = "block";
+        statusBox.innerHTML = 'Файл <b>' + filename + '</b> сформирован. Если скачивание не началось автоматически, <a href="' + url + '" download="' + filename + '" target="_blank">нажмите сюда для сохранения</a>.';
+      } catch (err) {
+        const dataUri = "data:text/plain;charset=utf-8," + encodeURIComponent(text);
+        const link = document.createElement("a");
+        link.href = dataUri;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        statusBox.style.display = "block";
+        statusBox.innerHTML = 'Файл подготовлен: <a href="' + dataUri + '" download="' + filename + '" target="_blank">открыть / сохранить ' + filename + '</a>.';
+      }
+    });
+  </script>
+</body>
+</html>
