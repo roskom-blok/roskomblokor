@@ -1740,39 +1740,3 @@
     });
   </script>
 </body>
-</html>
-<!-- Блок приветствия (вставьте в начало <body>, если нужно) -->
-<div id="welcome-banner" style="display: none; background: #e3f2fd; border: 1px solid #90caf9; padding: 15px 20px; border-radius: 8px; margin-bottom: 20px; justify-content: space-between; align-items: center; gap: 15px;">
-  <span>👋 Добро пожаловать в <b>Роскомблокор</b>!</span>
-  <button onclick="hideWelcome()" style="background: #1976d2; color: #fff; border: none; padding: 8px 14px; border-radius: 5px; cursor: pointer;">Понятно</button>
-</div>
-
-<!-- Скрипт работы с куки (вставьте строго перед </body>) -->
-<script>
-  function setRealCookie(name, value) {
-    const maxAge = 365 * 24 * 60 * 60;
-    document.cookie = name + "=" + encodeURIComponent(value) + "; path=/; max-age=" + maxAge + "; SameSite=Lax";
-  }
-
-  function getRealCookie(name) {
-    const cookies = document.cookie.split('; ');
-    for (let i = 0; i < cookies.length; i++) {
-      const parts = cookies[i].split('=');
-      if (parts[0] === name) {
-        return decodeURIComponent(parts[1]);
-      }
-    }
-    return null;
-  }
-
-  function hideWelcome() {
-    setRealCookie('rkb_welcome_hidden', '1');
-    document.getElementById('welcome-banner').style.display = 'none';
-  }
-
-  window.addEventListener('DOMContentLoaded', function() {
-    if (getRealCookie('rkb_welcome_hidden') !== '1') {
-      document.getElementById('welcome-banner').style.display = 'flex';
-    }
-  });
-</script>
